@@ -1,0 +1,142 @@
+package com.example.Affirmation.to.you;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+
+@RestController
+@RequestMapping("/api")
+public class AffirmationController {
+
+    private static final List<String> AFFIRMATIONS = Arrays.asList(
+            "I am worthy of love and respect.",
+            "I believe in myself and my abilities.",
+            "I am beautiful inside and out.",
+            "I am confident and courageous.",
+            "I can achieve anything I set my mind to.",
+            "I am proud of who I am becoming.",
+            "I am a strong and independent girl.",
+            "I choose to see the good in every situation.",
+            "I am creative and full of great ideas.",
+            "I love and accept myself unconditionally.",
+            "I am smart and capable.",
+            "I am kind and compassionate to myself and others.",
+            "I am enough just as I am.",
+            "I radiate confidence and positivity.",
+            "I learn and grow every day.",
+            "I am in control of my happiness.",
+            "I am brave and face challenges with strength.",
+            "I deserve to be happy and successful.",
+            "I am thankful for all the good in my life.",
+            "I have a beautiful heart and mind.",
+            "I am unique and special.",
+            "I am patient with myself and my journey.",
+            "I inspire those around me.",
+            "I choose to be proud of myself today.",
+            "I am worthy of my dreams.",
+            "I have unlimited potential.",
+            "I am grateful for my body and all it does for me.",
+            "I am open to learning new things.",
+            "I trust myself to make the right decisions.",
+            "I am surrounded by love and support.",
+            "I am at peace with who I am.",
+            "I deserve kindness from myself and others.",
+            "I am a problem solver.",
+            "I am worthy of good things happening to me.",
+            "I choose to focus on what I can control.",
+            "I am always learning and improving.",
+            "I am a positive influence on others.",
+            "I believe in my dreams and goals.",
+            "I am calm, patient, and in control of my emotions.",
+            "I deserve to take up space and use my voice.",
+            "I am proud of my efforts.",
+            "I am loved just for being me.",
+            "I am courageous even when things are hard.",
+            "I can create the life I want.",
+            "I am kind to myself when I make mistakes.",
+            "I am confident in my own skin.",
+            "I am worthy of respect and appreciation.",
+            "I believe I can make a difference.",
+            "I am learning to trust the process of life.",
+            "I radiate beauty and grace.",
+            "I choose to be positive today.",
+            "I am thankful for today’s opportunities.",
+            "I am open to new adventures.",
+            "I believe in my own strength.",
+            "I can overcome anything that comes my way.",
+            "I am a blessing to the world.",
+            "I am worthy of great friendships.",
+            "I am capable of more than I imagine.",
+            "I trust myself to grow and improve.",
+            "I am confident in my choices.",
+            "I deserve happiness and joy.",
+            "I am a wonderful person.",
+            "I am proud of my uniqueness.",
+            "I am in charge of my own story.",
+            "I have the courage to follow my heart.",
+            "I am excited for my future.",
+            "I am full of energy and life.",
+            "I am strong in mind, body, and spirit.",
+            "I am loved beyond measure.",
+            "I am confident in who I am.",
+            "I am patient with my goals.",
+            "I am a light in the world.",
+            "I am worthy of success.",
+            "I am loved by those around me.",
+            "I am capable of reaching my dreams.",
+            "I choose happiness today.",
+            "I am enough just as I am right now.",
+            "I am valuable and important.",
+            "I am strong enough to face anything.",
+            "I deserve love and respect.",
+            "I am proud of my progress.",
+            "I am a positive thinker.",
+            "I am capable of amazing things.",
+            "I am a kind and caring friend.",
+            "I am thankful for my journey.",
+            "I am always growing and learning.",
+            "I am strong in difficult situations.",
+            "I am beautiful exactly as I am.",
+            "I am confident in my ideas.",
+            "I am proud of my talents.",
+            "I am worthy of being heard.",
+            "I am focused and determined.",
+            "I am a gift to the world.",
+            "I am kind to myself and others.",
+            "I am happy with who I am.",
+            "I am worthy of every good thing.",
+            "I am unique and irreplaceable.",
+            "I am smart and resourceful.",
+            "I am grateful for my abilities.",
+            "I am open to trying new things.",
+            "I am strong and resilient.",
+            "I am proud of my accomplishments.",
+            "I am worthy of achieving my dreams.",
+            "I am surrounded by positivity.",
+            "I am capable of great things.",
+            "I am enough every single day.",
+            "I am worthy of being loved deeply.",
+            "I am confident in my future.",
+            "I am grateful for the little things.",
+            "I am a positive force in the world.",
+            "I am strong in my beliefs.",
+            "I am patient and understanding.",
+            "I am worthy of kindness.",
+            "I am brave in the face of challenges.",
+            "I am confident in my voice.",
+            "I am proud of who I am becoming"
+    );
+
+    private final Random random = new Random();
+
+    @GetMapping("/affirmation")
+    public AffirmationResponse getRandomAffirmation() {
+        String text = AFFIRMATIONS.get(random.nextInt(AFFIRMATIONS.size()));
+        return new AffirmationResponse(text, LocalDateTime.now());
+    }
+}
